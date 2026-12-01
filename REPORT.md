@@ -132,9 +132,27 @@ not registered with make.fun and is not in this repository.
 - `makefun init --competition best-survival-game-20261130-2200 --license MIT`
   printed `makefun anchor 0b006598dbabe3226bd324b8550aefc3d3972388 round 34440491`
   and created the sha1 root commit (freshness only) plus the LICENSE commit.
-- `makefun check` was run after the game commit; its output is quoted below
-  this file once the check has been executed (see the working notes in this
-  report's companion section if the check is appended after the first draft).
+- `makefun check --kit <unpacked kit> --repo /workspace/make-fun/survival-entry`
+  was run on the game commit (exit 1, expected: no transcripts were bundled).
+  Local and intake checks that do not need an account or transcripts all passed:
+
+  - competition_open: pass
+  - snapshot: pass (24 files, 443,629 bytes, within caps)
+  - license_osi: pass (SPDX MIT)
+  - entrypoint: pass (`main.ts` selects node22)
+  - repo_created_after_open: pass (beacon root `0b006598dbabe3226bd324b8550aefc3d3972388`,
+    drand round 34440491, emitted 2026-12-01 19:33:57 Beijing time / UTC+8,
+    after the opening)
+  - prerequisites, strategy_note, committed_secret: skip (as designed)
+
+  Failed or deferred, all expected and left undone:
+
+  - transcripts_present: fail — "no transcripts were uploaded"
+  - the other thinking_* transcript checks: skip, because none were parsed
+  - repo_public: skip — source-bundle entries have no GitHub repo to publish
+  - repo_owner, source_bundle, duplicate_snapshot: checked only at submission
+
+  `ok` was false solely because of the missing transcripts. Nothing was submitted.
 
 ## What is left (not done, on purpose)
 
